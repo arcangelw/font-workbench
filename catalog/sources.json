@@ -1,0 +1,75 @@
+{
+  "helix-mono": {
+    "version": "1.0",
+    "license": "OFL-1.1",
+    "homepage": "https://github.com/HelixDB/helix-mono",
+    "license_files": ["HelixMono/OFL.txt"],
+    "artifacts": [
+      {
+        "file": "HelixMono-1.0.zip",
+        "url": "https://github.com/HelixDB/helix-mono/releases/download/v1.0/HelixMono-1.0.zip",
+        "sha256": "f163b110b1d9fd87fcf5fed69fd20491b8b46170bffd93d4e1db0df5548fdb80",
+        "extract": [
+          "HelixMono/OFL.txt",
+          "HelixMono/ttf/HelixMono-Regular.ttf",
+          "HelixMono/ttf/HelixMono-Bold.ttf",
+          "HelixMono/ttf/HelixMono-Italic.ttf",
+          "HelixMono/ttf/HelixMono-BoldItalic.ttf",
+          "HelixMono/ttf/HelixMono-ExtraLight.ttf",
+          "HelixMono/ttf/HelixMono-ExtraLightItalic.ttf",
+          "HelixMono/ttf/HelixMono-Light.ttf",
+          "HelixMono/ttf/HelixMono-LightItalic.ttf",
+          "HelixMono/ttf/HelixMono-Medium.ttf",
+          "HelixMono/ttf/HelixMono-MediumItalic.ttf",
+          "HelixMono/ttf/HelixMono-SemiBold.ttf",
+          "HelixMono/ttf/HelixMono-SemiBoldItalic.ttf"
+        ]
+      }
+    ]
+  },
+  "jetbrains-mono": {
+    "version": "2.304",
+    "license": "OFL-1.1",
+    "homepage": "https://github.com/JetBrains/JetBrainsMono",
+    "license_files": ["OFL.txt"],
+    "fonts": {
+      "Regular": "fonts/ttf/JetBrainsMono-Regular.ttf",
+      "Bold": "fonts/ttf/JetBrainsMono-Bold.ttf",
+      "Italic": "fonts/ttf/JetBrainsMono-Italic.ttf",
+      "BoldItalic": "fonts/ttf/JetBrainsMono-BoldItalic.ttf"
+    },
+    "artifacts": [
+      {
+        "file": "JetBrainsMono-2.304.zip",
+        "url": "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip",
+        "sha256": "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf",
+        "extract": [
+          "OFL.txt",
+          "fonts/ttf/JetBrainsMono-Regular.ttf",
+          "fonts/ttf/JetBrainsMono-Bold.ttf",
+          "fonts/ttf/JetBrainsMono-Italic.ttf",
+          "fonts/ttf/JetBrainsMono-BoldItalic.ttf"
+        ]
+      }
+    ]
+  },
+  "noto-sans-sc": {
+    "version": "a85815a42757630ce188fdad368c2dfc444d4773",
+    "license": "OFL-1.1",
+    "homepage": "https://github.com/google/fonts/tree/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc",
+    "license_files": ["OFL.txt"],
+    "fonts": {"Variable": "NotoSansSC.ttf"},
+    "artifacts": [
+      {
+        "file": "NotoSansSC.ttf",
+        "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+        "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+      },
+      {
+        "file": "OFL.txt",
+        "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/OFL.txt",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      }
+    ]
+  }
+}
