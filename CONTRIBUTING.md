@@ -1,6 +1,6 @@
 # 贡献指南
 
-项目只负责下载原版字体和离线合成。文档使用简体中文，技术名称和上游许可保留原文。提交内容须符合[公开仓库边界](docs/licenses-and-risks.zh-CN.md#公开仓库边界)，不包含个人路径、设备配置、安装清单、个人 Cask、Actions 或自动发布流程。
+项目支持下载原版字体、离线合成和[用户字体管理](docs/font-management.zh-CN.md)。文档使用简体中文，技术名称和上游许可保留原文。提交内容须符合[公开仓库边界](docs/licenses-and-risks.zh-CN.md#公开仓库边界)，不包含个人路径、设备配置、安装清单、个人 Cask、Actions 或自动发布流程。
 
 ## 开发环境
 
@@ -21,7 +21,13 @@ uv pip install --offline --python "$HOME/font-env/bin/python" -r requirements.tx
 
 三种构建入口共用 [scripts/fonts.py](scripts/fonts.py) 的 `compose()`。[scripts/recipes.py](scripts/recipes.py) 负责配方、样式和许可声明，[scripts/inputs.py](scripts/inputs.py) 负责路径、锁和输入快照。合成只记录许可声明，保持本地输入独立于公开清单和缓存。
 
-只有 `download` 通过 [scripts/downloads.py](scripts/downloads.py) 联网获取字体并更新缓存。保持 `list`、`download` 和 [scripts/check.py](scripts/check.py) 只依赖 Python 标准库。修改命令时，同步更新帮助、示例和对应测试。
+只有 `download` 通过 [scripts/downloads.py](scripts/downloads.py) 联网获取字体并更新缓存。除 `build` 外的命令和 [scripts/check.py](scripts/check.py) 只依赖 Python 标准库。修改命令时，同步更新帮助、示例和对应测试。
+
+## 修改安装管理
+
+[scripts/installations.py](scripts/installations.py) 从已验证的缓存快照或合成目录读取字体。`install` 和 `uninstall` 在同一把目录锁内更新用户字体和安装记录，`status` 和预览只读。不得覆盖未登记文件、自动接管同名字体或根据记录中的任意路径删除文件。
+
+安装测试用临时 `HOME` 和测试字体，覆盖同名冲突、重复安装、文件变更、清单异常、并发和失败回滚。手工验证时也要隔离 `HOME`，避免读写真实用户的安装记录。
 
 ## 缓存与恢复
 
@@ -61,4 +67,4 @@ git diff --cached --check
 
 `scripts/check.py` 默认检查 `HEAD`。`--worktree` 包含未忽略的新文件，`--staged` 检查整个暂存区。工作区检查只读取符号链接的目标路径文本，遇到父目录为符号链接的文件会报错。
 
-检查涵盖清单结构、受限文件、Git LFS 指针、常见个人路径、独立配方、构建报告和工具生成的完整 `NOTICE.txt`。随包许可按缓存路径和输出命名规则识别，改名后可能漏检。检查不联网，仍需人工核对来源、摘要、许可原文和提交内容。
+检查涵盖清单结构、受限文件、Git LFS 指针、常见个人路径、独立配方、构建报告、安装记录和工具生成的完整 `NOTICE.txt`。随包许可按缓存路径和输出命名规则识别，改名后可能漏检。检查不联网，仍需人工核对来源、摘要、许可原文和提交内容。

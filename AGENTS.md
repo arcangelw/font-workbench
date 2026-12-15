@@ -10,8 +10,9 @@
 
 ## 代码与数据
 
-- 三种入口共用 `scripts/fonts.py` 的 `compose()`，不要另写字体专用合成脚本。保持 `list`、`download` 和 `scripts/check.py` 仅依赖标准库。
-- 只有 `download` 可以联网获取字体并更新缓存。`build` 不调用下载、Homebrew、安装或上传工具。不要增加许可白名单、安装配置、Actions 或发布流程。
+- 三种入口共用 `scripts/fonts.py` 的 `compose()`，不要另写字体专用合成脚本。除 `build` 外的命令和 `scripts/check.py` 仅依赖标准库。
+- 只有 `download` 可以联网获取字体并更新缓存。`build` 不调用下载、Homebrew、安装或上传工具。不要增加许可白名单、设备配置、Actions 或发布流程。
+- [用户字体管理](docs/font-management.zh-CN.md)独立于下载和合成。安装和卸载先用 `--dry-run`，不接管已有文件。测试须隔离 `HOME`，安装记录保留在仓库外。
 - 测试用临时目录和测试字体或公开来源的缓存副本。保留用户安装、私人配方、缓存、备份和应用设置。缓存恢复失败时保留恢复记录。遵守[公开仓库边界](docs/licenses-and-risks.zh-CN.md#公开仓库边界)。
 
 ## 验证

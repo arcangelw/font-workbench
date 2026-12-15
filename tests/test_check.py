@@ -183,6 +183,7 @@ class RepositoryCheckTests(unittest.TestCase):
         for label, text in (
             ("个人配方", json.dumps({"recipe": recipe, "sources": sources})),
             ("构建报告", json.dumps({"recipe": "example", "sources": sources, "outputs": []})),
+            ("安装记录", json.dumps({"format": "font-workbench-install-v1", "installations": {}})),
             ("Git LFS", "version https://git-lfs.github.com/spec/v1\noid sha256:" + "a" * 64 + "\nsize 12\n"),
         ):
             with self.subTest(label=label):

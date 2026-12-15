@@ -12,6 +12,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 RECOVERY_NAME = ".font-workbench-recovery"
+INSTALL_FORMAT = "font-workbench-install-v1"
 COLLECTION_SUFFIXES = {".ttc", ".otc"}
 SINGLE_FONT_SUFFIXES = {".ttf", ".otf", ".woff", ".woff2"}
 FONT_SUFFIXES = SINGLE_FONT_SUFFIXES | COLLECTION_SUFFIXES

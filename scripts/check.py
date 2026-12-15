@@ -52,6 +52,8 @@ def restricted_content(text):
         document = json.loads(text)
     except ValueError:
         return None
+    if document.get("format") == inputs.INSTALL_FORMAT:
+        return "安装记录"
     if isinstance(document.get("sources"), dict):
         if isinstance(document.get("recipe"), dict):
             return "个人配方"
@@ -153,7 +155,7 @@ def main():
             errors.append(f"禁止提交字体或二进制：{path}")
             continue
         if path.startswith((".github/", ".githooks/", "Casks/", "private/", "local/")):
-            errors.append(f"不属于下载与合成源码：{path}")
+            errors.append(f"不属于公开源码：{path}")
         try:
             text = data.decode("utf-8")
             contents[path] = text

@@ -614,7 +614,7 @@ def run_build(arguments, parser):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="从固定官方来源下载字体并在仓库外本地合成")
+    parser = argparse.ArgumentParser(description="下载原版字体、离线合成和管理当前用户的字体")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("list", help="列出来源和配方")
     download = commands.add_parser("download", help="下载并校验固定上游字体")
@@ -627,9 +627,18 @@ def main():
     build_command.add_argument("--name", help="快捷合成的字体族名和 PostScript 前缀，只生成 Regular")
     build_command.add_argument("--dry-run", action="store_true", help="仅预检输入和样式，不写入输出目录")
     build_command.add_argument("--output", type=Path, help="仓库外的新目录，不覆盖已有内容")
-    for command in (download, build_command):
+    install = commands.add_parser("install", help="从已下载的来源或合成目录离线安装", allow_abbrev=False)
+    install.add_argument("target", help="来源名、合成目录路径或 ~/font-builds 下的目录名")
+    status = commands.add_parser("status", help="核对安装记录和用户字体文件", allow_abbrev=False)
+    status.add_argument("target", nargs="?", help="安装名、来源名或合成目录，省略时列出全部已管理项目")
+    uninstall = commands.add_parser("uninstall", help="卸载本工具安装的用户字体", allow_abbrev=False)
+    uninstall.add_argument("target", help="status 列出的安装名")
+    uninstall.add_argument("--forget", action="store_true", help="只移除安装记录，保留所有字体文件")
+    for command in (install, uninstall):
+        command.add_argument("--dry-run", action="store_true", help="仅预览，不改动字体或安装记录")
+    for command in (download, build_command, install):
         command.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache/font-workbench",
-                             help="下载和内置配方使用的缓存目录")
+                             help="原版字体的缓存目录")
     arguments = parser.parse_args()
     try:
         if arguments.command == "list":
@@ -644,8 +653,14 @@ def main():
                 from downloads import prepare_source
             directory = prepare_source(arguments.source, catalog("sources"), arguments.cache_dir, online=True)
             print(f"已下载并校验：{directory}")
-        else:
+        elif arguments.command == "build":
             run_build(arguments, parser)
+        else:
+            if __package__:
+                from . import installations
+            else:
+                import installations
+            return installations.run(arguments)
     except ImportError:
         print("合成需要 fontTools，请先安装 requirements.txt 中的依赖。", file=sys.stderr)
         return 1

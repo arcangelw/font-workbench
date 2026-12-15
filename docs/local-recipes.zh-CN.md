@@ -54,7 +54,7 @@
 .venv/bin/python scripts/fonts.py build --recipe-file ~/font-recipes/personal.json
 ```
 
-第二条命令生成 `~/font-builds/personal/PersonalLocalMono-Regular.ttf` 以及配套报告。
+第二条命令生成 `~/font-builds/personal/PersonalLocalMono-Regular.ttf` 以及配套报告。要[安装并管理](font-management.zh-CN.md)这组字体，可执行 `python3 scripts/fonts.py install ~/font-builds/personal`，安装名为 `personal`。
 
 ### 配方字段
 
